@@ -1,0 +1,87 @@
+{
+  "name": "sardi-pdf",
+  "productName": "Sardi PDF",
+  "version": "1.0.9",
+  "description": "Sardi PDF - lightweight desktop PDF viewer",
+  "main": "electron/main.cjs",
+  "author": "Sardi",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "vite build && electron-builder --win nsis",
+    "icon": "node scripts/make-icon.cjs",
+    "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.sardi.pdf",
+    "productName": "Sardi PDF",
+    "executableName": "Sardi PDF",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "build/icon.ico",
+        "to": "Sardi PDF.ico"
+      }
+    ],
+    "afterPack": "./scripts/afterPack.cjs",
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "Sardi PDF",
+        "description": "Sardi PDF Document",
+        "icon": "build/icon.ico",
+        "role": "Viewer",
+        "mimeType": "application/pdf"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Sardi-PDF-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sardi PDF",
+      "perMachine": false,
+      "allowElevation": true,
+      "menuCategory": false,
+      "include": "build/installer.nsh"
+    },
+    "icon": "build/icon.ico"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.2.5",
+    "@fontsource/fraunces": "^5.2.5",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^2.1.8",
+    "rcedit": "^3.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  }
+}
